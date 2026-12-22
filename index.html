@@ -3,89 +3,130 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sachchidanand Ukkoji | Graphic Designer &amp; 3D Artist</title>
-<meta name="description" content="Portfolio of Sachchidanand Ukkoji: graphic designer, 3D artist, AI artist and Unreal Engine 5 game artist in Mumbai.">
+<title>Sachchidanand Ukkoji | 3D Artist &amp; Game Artist</title>
+<meta name="description" content="Portfolio of Sachchidanand Ukkoji: 3D artist, game artist, AI artist and graphic designer in Mumbai. Unreal Engine 5.">
 <style>
-:root{--bg:#0d0f14;--card:#161a22;--line:#272d39;--text:#e9ebf0;--muted:#9aa3b2;--a:#ff7a45;--b:#7c5cff}
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{background:#111316;color:#d8dbe0;font:16px/1.6 "Segoe UI",system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1000px;margin:auto;padding:0 22px}
-nav{position:sticky;top:0;background:rgba(13,15,20,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:2}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:14px;padding-bottom:14px}
-nav b{letter-spacing:.5px}
-nav div a{margin-right:16px;color:var(--muted);font-size:14px}
-nav div a:hover{color:var(--a)}
-header{padding:90px 0 70px}
-.tag{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:4px 14px;font-size:13px;color:var(--muted)}
-h1{font-size:clamp(36px,7vw,68px);line-height:1.08;margin:20px 0 14px}
-h1 span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
-header p{color:var(--muted);max-width:620px;font-size:18px}
-.btn{display:inline-block;margin:28px 12px 0 0;padding:12px 24px;border-radius:8px;font-weight:600;border:1px solid var(--line)}
-.btn.main{border:0;background:linear-gradient(90deg,var(--a),var(--b));color:#fff}
-section{padding:56px 0;border-top:1px solid var(--line)}
-h2{font-size:28px;margin-bottom:28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
-.card h3{font-size:18px;margin-bottom:6px;line-height:1.35}
-.card p{color:var(--muted);font-size:15px}
-.card small{display:block;color:var(--a);font-weight:600;margin-bottom:8px}
+.wrap{max-width:1080px;margin:auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:5;background:#1a1d22;border-bottom:1px solid #2b2f36;font:13px Consolas,monospace}
+nav .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;padding-top:12px;padding-bottom:12px}
+nav div a{margin-right:16px;color:#9aa3b2}
+nav a:hover{color:#ff9d2e}
+.stage{position:relative;height:82vh;min-height:560px;border-bottom:1px solid #2b2f36;overflow:hidden;background:radial-gradient(circle at 68% 45%,#2a2f39,#111316 70%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.copy{position:absolute;left:5%;right:5%;bottom:8%;max-width:520px}
+h1{font-size:clamp(34px,6vw,70px);line-height:1;text-transform:uppercase;letter-spacing:-1px;margin-bottom:14px}
+.mono,h2,small{font-family:Consolas,monospace;color:#ff9d2e}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:3px;margin:56px 0 20px}
+.btn{display:inline-block;margin:24px 10px 0 0;padding:12px 22px;font-weight:700;border-radius:4px;border:1px solid #3a404a}
+.btn.main{background:#ff9d2e;border-color:#ff9d2e;color:#111}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+.card{background:#1a1d22;border:1px solid #2b2f36;border-top:3px solid #3a404a;border-radius:6px;padding:20px;transition:.2s}
+.card:hover{border-color:#ff9d2e;transform:translateY(-4px)}
+.card small{display:block;font-size:12px;margin-bottom:8px}
+.card h3{font-size:19px;line-height:1.3;margin-bottom:6px}
+.card p{color:#9aa3b2}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips span{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:7px 16px;font-size:14px}
-footer{padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.chips span{border:1px solid #3a404a;background:#1a1d22;padding:6px 14px;border-radius:30px;font-size:14px}
+.hud{position:absolute;top:16px;left:5%;font:12px Consolas,monospace;color:#7d8592;pointer-events:none}
+footer{margin-top:60px;padding:30px 0;border-top:1px solid #2b2f36;color:#7d8592;font:13px Consolas,monospace}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><b>Sachchidanand Ukkoji</b><div><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#education">Education</a></div></div></nav>
+<nav><div class="wrap"><b>sachchidanand.ukkoji</b><div><a href="#work">Assets</a><a href="#experience">Timeline</a><a href="#skills">Tools</a><a href="#education">Education</a></div></div></nav>
 
-<header class="wrap">
-  <span class="tag">Open to work · Mumbai · On-site / Hybrid</span>
-  <h1>Sachchidanand<br><span>Ukkoji</span></h1>
-  <p>Graphic Designer · 3D Artist · AI Artist · Unreal Engine 5 · Game Artist · Team Leadership and Client Quality</p>
-  <a class="btn main" href="https://www.linkedin.com/in/sachchidanand-ukkoji-23ba9114a/" target="_blank" rel="noopener">Connect on LinkedIn</a>
-  <a class="btn" href="#work">See my work</a>
+<header class="stage">
+  <canvas aria-hidden="true"></canvas>
+  <div class="hud">Perspective · Wireframe · Drag to rotate</div>
+  <div class="copy">
+    <div class="mono">// 3D Artist · Game Artist · AI Artist · Designer</div>
+    <h1>Sachchidanand<br>Ukkoji</h1>
+    <p>I build worlds, props and brand visuals. Unreal Engine 5. Open to work in Mumbai, on-site or hybrid.</p>
+    <a class="btn main" href="https://www.linkedin.com/in/sachchidanand-ukkoji-23ba9114a/" target="_blank" rel="noopener">Hire me</a>
+    <a class="btn" href="#work">View assets</a>
+  </div>
 </header>
 
-<section id="about"><div class="wrap">
-  <h2>About</h2>
-  <p>I am a designer and artist based in the Mumbai Metropolitan Region. I have worked as a Creative Supervisor in brand activation and events, and I create 3D models, textures and product renders. I am studying VFX and game development at Arena Animation.</p>
-</div></section>
+<main class="wrap">
+  <section id="work">
+    <h2>Asset library</h2>
+    <div class="grid">
+      <div class="card"><small>3D asset</small><h3>Shotgun model with textures</h3><p>Maya and Substance Painter.</p></div>
+      <div class="card"><small>3D render</small><h3>3D product with background</h3><p>Product visual created in Maya.</p></div>
+      <div class="card"><small>VR activation · Team</small><h3>RC Challenger Gaming Zone</h3><p>VR cricket experience at Comic-Con Jaipur and Guwahati.</p></div>
+      <div class="card"><small>Event · Team</small><h3>FIDE World Cup 2025, Goa</h3><p>Jagran Solutions execution, including the grand finale stage.</p></div>
+      <div class="card"><small>Launch · Team</small><h3>Dish TV VZY Launch</h3><p>Premium launch showcase.</p></div>
+      <div class="card"><small>Event · Team</small><h3>ABP Majha – Majha Mahakatta</h3><p>Event delivered for ABP Majha.</p></div>
+    </div>
+  </section>
 
-<section id="experience"><div class="wrap">
-  <h2>Experience</h2>
-  <div class="grid">
-    <div class="card"><small>Jun 2025 – Jun 2026</small><h3>Creative Supervisor</h3><p>Jagran Solutions (A unit of JPL) · Full-time · Mumbai</p></div>
-    <div class="card"><small>Jun 2024 – Dec 2024</small><h3>Creative Supervisor</h3><p>Jagran Solutions (A unit of JPL) · Full-time · Maharashtra</p></div>
-  </div>
-</div></section>
+  <section id="experience">
+    <h2>Timeline</h2>
+    <div class="grid">
+      <div class="card"><small>Jun 2025 – Jun 2026</small><h3>Creative Supervisor</h3><p>Jagran Solutions (A unit of JPL) · Mumbai</p></div>
+      <div class="card"><small>Jun 2024 – Dec 2024</small><h3>Creative Supervisor</h3><p>Jagran Solutions (A unit of JPL) · Maharashtra</p></div>
+    </div>
+  </section>
 
-<section id="work"><div class="wrap">
-  <h2>Selected work</h2>
-  <div class="grid">
-    <div class="card"><small>Event execution · Team</small><h3>FIDE World Cup 2025, Goa</h3><p>Part of the Jagran Solutions execution of the chess World Cup, including the grand finale stage.</p></div>
-    <div class="card"><small>VR activation · Team</small><h3>RC Challenger Gaming Zone</h3><p>Immersive VR cricket experience at Comic-Con Jaipur and Guwahati.</p></div>
-    <div class="card"><small>Product launch · Team</small><h3>Dish TV VZY Launch</h3><p>Premium launch showcase for Dish TV’s VZY.</p></div>
-    <div class="card"><small>Event · Team</small><h3>ABP Majha – Majha Mahakatta</h3><p>Event of conversations and insights delivered for ABP Majha.</p></div>
-    <div class="card"><small>3D asset</small><h3>Shotgun model with textures</h3><p>Modelled and textured with Maya and Substance Painter.</p></div>
-    <div class="card"><small>3D render</small><h3>3D product with background</h3><p>Product visual created in Maya.</p></div>
-  </div>
-</div></section>
+  <section id="skills">
+    <h2>Tool shelf</h2>
+    <div class="chips"><span>3D Modelling</span><span>Unreal Engine 5</span><span>Game Art</span><span>AI Art</span><span>Maya</span><span>Substance Painter</span><span>Adobe Illustrator</span><span>Graphic Design</span><span>Brand Identity</span><span>Advertising</span><span>Marketing Graphic Design</span><span>Communication Design</span><span>Packaging Design</span><span>Magazines</span><span>Aesthetics</span><span>Attention to Detail</span><span>Team Leadership</span><span>Client Quality</span></div>
+  </section>
 
-<section id="skills"><div class="wrap">
-  <h2>Skills</h2>
-  <div class="chips"><span>Graphic Design</span><span>3D Modelling</span><span>AI Art</span><span>Unreal Engine 5</span><span>Game Art</span><span>Maya</span><span>Substance Painter</span><span>Adobe Illustrator</span><span>Brand Identity</span><span>Advertising</span><span>Marketing Graphic Design</span><span>Communication Design</span><span>Packaging Design</span><span>Magazines</span><span>Aesthetics</span><span>Attention to Detail</span><span>Team Leadership</span><span>Client Quality</span></div>
-</div></section>
-
-<section id="education"><div class="wrap">
-  <h2>Education</h2>
-  <div class="grid">
-    <div class="card"><small>Jan 2024 – Present</small><h3>Arena Animation</h3><p>VFX and Game Development, Animation, Interactive Technology, Video Graphics and Special Effects</p></div>
-    <div class="card"><small>Apr 2020 – Dec 2023</small><h3>Shri Bhausaheb Vartak Arts, Commerce &amp; Science College</h3><p>Bachelor of Commerce (B.Com)</p></div>
-    <div class="card"><small>2017 – 2018</small><h3>M.K.N. Bhatia High School &amp; Jr. College</h3><p>Commerce</p></div>
-  </div>
-</div></section>
+  <section id="education">
+    <h2>Education</h2>
+    <div class="grid">
+      <div class="card"><small>Jan 2024 – Present</small><h3>Arena Animation</h3><p>VFX and Game Development, Animation, Video Graphics and Special Effects</p></div>
+      <div class="card"><small>Apr 2020 – Dec 2023</small><h3>B.Com</h3><p>Shri Bhausaheb Vartak Arts, Commerce &amp; Science College</p></div>
+      <div class="card"><small>2017 – 2018</small><h3>Commerce</h3><p>M.K.N. Bhatia High School &amp; Jr. College</p></div>
+    </div>
+  </section>
+</main>
 
 <footer><div class="wrap">© 2026 Sachchidanand Ukkoji</div></footer>
+
+<script>
+/* wireframe torus knot on a grid floor */
+const c=document.querySelector('canvas'),x=c.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let ry=0,rx=-.35,drag=null;
+c.onpointerdown=e=>{drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
+c.onpointerup=c.onpointercancel=()=>drag=null;
+c.onpointermove=e=>{if(!drag)return;ry+=(e.clientX-drag[0])/150;rx=Math.max(-1.2,Math.min(1.2,rx+(e.clientY-drag[1])/200));drag=[e.clientX,e.clientY]};
+const U=140,V=10,pts=[];
+const knot=t=>{const r=2+Math.cos(3*t);return[r*Math.cos(2*t),r*Math.sin(2*t),Math.sin(3*t)*1.3]};
+const norm=a=>{const l=Math.hypot(...a);return a.map(n=>n/l)};
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+for(let i=0;i<U;i++){
+  const t=i/U*Math.PI*2,p=knot(t),q=knot(t+.01),T=norm(q.map((n,k)=>n-p[k])),N=norm(cross(T,p)),B=cross(T,N);
+  pts.push([...Array(V)].map((_,j)=>{const a=j/V*Math.PI*2;return p.map((n,k)=>n+.45*(Math.cos(a)*N[k]+Math.sin(a)*B[k]))}));
+}
+function draw(){
+  const w=c.clientWidth,h=c.clientHeight;
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+  x.clearRect(0,0,w,h);
+  const wide=w>760,cx=wide?w*.68:w/2,cy=wide?h*.45:h*.25,s=Math.min(w,h)*(wide?.95:.65);
+  const P=([X,Y,Z])=>{
+    let a=X*Math.cos(ry)+Z*Math.sin(ry),d=Z*Math.cos(ry)-X*Math.sin(ry);
+    const b=Y*Math.cos(rx)-d*Math.sin(rx);d=Y*Math.sin(rx)+d*Math.cos(rx);
+    const f=s/(11+d);return[cx+a*f,cy+b*f,d];
+  };
+  const line=(a,b,col)=>{x.strokeStyle=col;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()};
+  for(let g=-6;g<=6;g++){
+    line(P([g,4,-6]),P([g,4,6]),g?'#ffffff14':'#4d8dff66');
+    line(P([-6,4,g]),P([6,4,g]),g?'#ffffff14':'#ff4d4d66');
+  }
+  for(let i=0;i<U;i++)for(let j=0;j<V;j++){
+    const a=P(pts[i][j]),col='rgba(255,157,46,'+Math.max(.08,.5-a[2]*.13)+')';
+    line(a,P(pts[(i+1)%U][j]),col);line(a,P(pts[i][(j+1)%V]),col);
+  }
+  if(!drag&&!still)ry+=.004;
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
 </body>
 </html>
